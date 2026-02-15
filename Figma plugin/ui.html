@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h3>Generate layout.json</h3>
+  <p>Enter field name for each selected node (comma separated):</p>
+  <textarea id="fieldNames" style="width: 100%; height: 60px;"></textarea>
+  <br><br>
+  <button id="generate">Generate JSON</button>
+
+  <script>
+    document.getElementById("generate").onclick = () => {
+      const names = document.getElementById("fieldNames").value;
+      parent.postMessage(
+        { pluginMessage: { type: "generate", names } },
+        "*"
+      );
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "JSON Layout Extractor",
+  "id": "json-layout-extractor",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"]
+}
