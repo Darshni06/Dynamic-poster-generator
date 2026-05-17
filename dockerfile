@@ -63,15 +63,20 @@ RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 # Install Node.js dependencies (Puppeteer)
 RUN npm install
 
-# Install Puppeteer's Chrome browser and create a reliable symlink
-RUN npx puppeteer browsers install chrome \
-    && CHROME_BIN=$(find /root/.cache/puppeteer -name "chrome" -type f | grep -v "\.deb" | head -1) \
-    && echo "Found Chrome at: $CHROME_BIN" \
-    && chmod +x "$CHROME_BIN" \
-    && ln -sf "$CHROME_BIN" /usr/local/bin/chromium \
-    && /usr/local/bin/chromium --version
+# Install Puppeteer's Chrome browser
+RUN npx puppeteer browsers install chrome
 
-# Expose the Chrome path as an environment variable for PHP to read
+# Use Node itself to resolve the exact executable path — no fragile find/grep
+RUN node -e "\
+    const { executablePath } = require('puppeteer'); \
+    const p = executablePath(); \
+    console.log('Chrome path: ' + p); \
+    require('fs').symlinkSync(p, '/usr/local/bin/chromium'); \
+    " \
+    && echo '=== Symlink ===' && ls -la /usr/local/bin/chromium \
+    && /usr/local/bin/chromium --version --no-sandbox
+
+# Expose the path so PHP can read it via getenv()
 ENV CHROMIUM_PATH=/usr/local/bin/chromium
 
 # Set permissions for output/uploads dirs
