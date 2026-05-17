@@ -65,6 +65,7 @@ RUN npm install
 
 # Install Puppeteer's Chrome browser
 RUN npx puppeteer browsers install chrome
+RUN ln -s $(find /root/.cache/puppeteer -name "chrome" -type f) /usr/bin/chromium
 
 # Set permissions for output/uploads dirs
 RUN mkdir -p output uploads && chmod 777 output uploads
