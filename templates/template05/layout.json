@@ -1,0 +1,375 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "typography": {
+    "defaults": {
+      "fontFamily": "Inter, -apple-system, sans-serif",
+      "color": "#1a1a1a",
+      "wordWrap": true,
+      "padding": "8px 12px"
+    },
+    "presets": {
+      "title": {
+        "fontFamily": "Montserrat, 'Arial Black', sans-serif",
+        "fontSize": 50,
+        "fontWeight": "bold",
+        "letterSpacing": "-0.5px",
+        "lineHeight": 1.2,
+        "padding": "12px 16px",
+        "color": "#ffffff"
+      },
+      "subtitle": {
+        "fontFamily": "Montserrat, Arial, sans-serif",
+        "fontSize": 18,
+        "fontWeight": "600",
+        "letterSpacing": "0px",
+        "lineHeight": 1.3,
+        "padding": "10px 14px",
+        "color": "#ffffff",
+        "textAlign":"center"
+      },
+      "slogan": {
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontSize": 20,
+        "fontWeight": "500",
+        "fontStyle": "italic",
+        "letterSpacing": "0.3px",
+        "lineHeight": 1.4,
+        "padding": "8px 12px",
+        "color": "#2c3e50"
+      },
+      "speaker-name": {
+        "fontFamily": "Montserrat, Arial, sans-serif",
+        "fontSize": 40,
+        "fontWeight": "bold",
+        "letterSpacing": "0.2px",
+        "lineHeight": 1.3,
+        "padding": "6px 10px",
+        "color": "#1a1a1a",
+        "textAlign": "center"
+      },
+      "speaker-bio": {
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontSize": 30,
+        "fontWeight": "normal",
+        "letterSpacing": "0px",
+        "lineHeight": 1.5,
+        "padding": "8px 10px",
+        "color": "#4a4a4a",
+        "textAlign": "left"
+      },
+      "info-value": {
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontSize": 25,
+        "fontWeight": "normal",
+        "letterSpacing": "0.1px",
+        "lineHeight": 1.4,
+        "padding": "4px 8px",
+        "color": "#1a1a1a"
+      },
+      "body-text": {
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontSize": 20,
+        "fontWeight": "normal",
+        "letterSpacing": "0px",
+        "lineHeight": 1.5,
+        "padding": "8px 12px",
+        "color": "#333333"
+      }
+    }
+  },
+  "elements": {
+    "speaker_name_bg": {
+      "type": "image",
+      "position": {
+        "top": 589,
+        "left": 295
+      },
+      "dimensions": {
+        "width": 410,
+        "height": 76
+      },
+      "style": {
+        "objectFit": "cover"
+      }
+    },
+    "logo1": {
+      "type": "image",
+      "position": { "top": 18, "left": 145 },
+      "dimensions": { "width": 181, "height": 79 },
+      "style": { "objectFit": "contain" }
+    },
+    "logo2": {
+      "type": "image",
+      "position": { "top": 18, "left": 357 },
+      "dimensions": { "width": 125, "height": 83 },
+      "style": { "objectFit": "contain" }
+    },
+    "logo3": {
+      "type": "image",
+      "position": { "top": 21, "left": 530 },
+      "dimensions": { "width": 260, "height": 72 },
+      "style": { "objectFit": "contain" }
+    },
+    "logo4": {
+      "type": "image",
+      "position": { "top": 12, "left": 833 },
+      "dimensions": { "width": 102, "height": 94 },
+      "style": { "objectFit": "contain" }
+    },
+    "photo_to_upload": {
+      "type": "image",
+      "position": {
+        "top": 245,
+        "left": 590
+      },
+      "dimensions": {
+        "width": 490,
+        "height": 325
+      },
+      "style": {
+        "objectFit": "cover"
+      }
+    },
+    "register_link": {
+      "type": "text",
+      "position": {
+        "top": 1242,
+        "left": 541
+      },
+      "dimensions": {
+        "width": 164,
+        "height": 9
+      },
+      "typography": "body-text",
+      "style": {
+        "color": "#000000"
+      }
+    },
+    "qr_code": {
+      "type": "image",
+      "position": {
+        "top": 852,
+        "left": 818
+      },
+      "dimensions": {
+        "width": 188,
+        "height": 175
+      },
+      "style": {
+        "objectFit": "contain"
+      }
+    },
+    "speaker_name": {
+      "type": "text",
+      "position": {
+        "top": 589,
+        "left": 295
+      },
+      "dimensions": {
+        "width": 410,
+        "height": 76
+      },
+      "typography": "speaker-name",
+      "style": {
+        "color": "#ffffff"
+      }
+    },
+    "speaker_photo": {
+      "type": "image",
+      "position": {
+        "top": 590,
+        "left": 32
+      },
+      "dimensions": {
+        "width": 244,
+        "height": 254
+      },
+      "style": {
+        "objectFit": "cover"
+      }
+    },
+    "about_the_speaker": {
+      "type": "text",
+      "position": {
+        "top": 675,
+        "left": 295
+      },
+      "dimensions": {
+        "width": 464,
+        "height": 144
+      },
+      "typography": "speaker-bio",
+      "style": {
+        "color": "#000000"
+      }
+    },
+    "fee": {
+      "type": "text",
+      "position": {
+        "top": 750,
+        "left": 765
+      },
+      "dimensions": {
+        "width": 250,
+        "height": 100
+      },
+      "typography": "info-value",
+      "style": {
+        "color": "#000000"
+      }
+    },
+    "date_display": {
+      "type": "text",
+      "position": {
+        "top": 891,
+        "left": 610
+      },
+      "dimensions": {
+        "width": 198,
+        "height": 104
+      },
+      "typography": "info-value",
+      "style": {
+        "color": "#000000"
+      }
+    },
+    "date": {
+      "type": "text",
+      "position": {
+        "top": 854,
+        "left": 108
+      },
+      "dimensions": {
+        "width": 411,
+        "height": 50
+      },
+      "typography": "info-value",
+      "style": {
+        "color": "#000000"
+      }
+    },
+    "time": {
+      "type": "text",
+      "position": {
+        "top": 918,
+        "left": 105
+      },
+      "dimensions": {
+        "width": 411,
+        "height": 50
+      },
+      "typography": "info-value",
+      "style": {
+        "color": "#000000"
+      }
+    },
+    "location": {
+      "type": "text",
+      "position": {
+        "top": 979,
+        "left": 107
+      },
+      "dimensions": {
+        "width": 411,
+        "height": 50
+      },
+      "typography": "info-value",
+      "style": {
+        "color": "#000000"
+      }
+    },
+    "seats_available": {
+      "type": "text",
+      "position": {
+        "top": 661,
+        "left": 802
+      },
+      "dimensions": {
+        "width": 198,
+        "height": 66
+      },
+      "typography": "info-value",
+      "style": {
+        "color": "#000000"
+      }
+    },
+    "topic": {
+      "type": "text",
+      "position": {
+        "top": 306,
+        "left": 32
+      },
+      "dimensions": {
+        "width": 629,
+        "height": 134
+      },
+      "typography": "title",
+      "style": {
+        "color": "#ffffff"
+      }
+    },
+    "heading": {
+      "type": "text",
+      "position": {
+        "top": 132,
+        "left": 75
+      },
+      "dimensions": {
+        "width": 1000,
+        "height": 100
+      },
+      "typography": "subtitle",
+      "style": {
+        "color": "#142144"
+      }
+    },
+    "faculty_coordinators": {
+      "type": "text",
+      "position": {
+        "top": 1145,
+        "left": 79
+      },
+      "dimensions": {
+        "width": 360,
+        "height": 69
+      },
+      "typography": "body-text",
+      "style": {
+        "color": "#ffffff"
+      }
+    },
+    "student_coordinators": {
+      "type": "text",
+      "position": {
+        "top": 1128,
+        "left": 579
+      },
+      "dimensions": {
+        "width": 389,
+        "height": 93
+      },
+      "typography": "body-text",
+      "style": {
+        "color": "#ffffff"
+      }
+    },
+    "slogan": {
+      "type": "text",
+      "position": {
+        "top": 462,
+        "left": 37
+      },
+      "dimensions": {
+        "width": 480,
+        "height": 48
+      },
+      "typography": "slogan",
+      "style": {
+        "color": "#fdfefe"
+      }
+    }
+  }
+}

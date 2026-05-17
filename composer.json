@@ -1,0 +1,7 @@
+{
+    "require": {
+        "spatie/browsershot": "^5.1",
+        "tecnickcom/tcpdf": "^6.10",
+        "spatie/image": "^3.9"
+    }
+}

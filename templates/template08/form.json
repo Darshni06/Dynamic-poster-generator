@@ -1,0 +1,119 @@
+{
+  "template_name": "Template 8 - Event Poster",
+  "form_fields": [
+    {
+      "name": "heading",
+      "label": "Event Title / Heading",
+      "type": "textarea",
+      "placeholder": "e.g. Annual Tech Conference 2025",
+      "required": true
+    },
+    {
+      "name": "detail_1",
+      "label": "Detail 1 ",
+      "type": "text",
+      "placeholder": "",
+      "required": true
+    },
+    {
+      "name": "detail_2",
+      "label": "Detail 2 ",
+      "type": "text",
+      "placeholder": "",
+      "required": true
+    },
+    {
+      "name": "detail_3",
+      "label": "Detail 3 ",
+      "type": "text",
+      "placeholder": "",
+      "required": true
+    },
+    {
+      "name": "detail_4",
+      "label": "Detail 4 ",
+      "type": "text",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "name": "detail_5",
+      "label": "Detail 5 ",
+      "type": "text",
+      "placeholder": "",
+      "required": false 
+    },
+    {
+      "name": "detail_6",
+      "label": "Detail 6 ",
+      "type": "text",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "name": "detail_7",
+      "label": "Detail 7 ",
+      "type": "text",
+      "placeholder": "",
+      "required": false
+    },
+    {
+      "name": "faculty_coordinators",
+      "label": "Faculty Coordinators",
+      "type": "textarea",
+      "placeholder": "e.g. Dr. A. Kumar (Dept. of CSE) | Prof. B. Rao (Dept. of ECE)",
+      "required": false
+    },
+    {
+      "name": "last_day_to_apply",
+      "label": "Last Day to Apply",
+      "type": "text",
+      "placeholder": "e.g. Last Date to Apply: 10th August 2025",
+      "required": false
+    },
+    {
+      "name": "qr_code",
+      "label": "qr code",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "qr code. JPG/PNG, max 5MB"
+    },
+    {
+      "name": "logo_1",
+      "label": "Logo 1",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Organisation logo 1 (top bar). JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "logo_2",
+      "label": "Logo 2",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Organisation logo 2 (top bar). JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "logo_3",
+      "label": "Logo 3",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Organisation logo 3 (top bar). JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "logo_4",
+      "label": "Logo 4",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Organisation logo 4 (top bar). JPG/PNG, max 5MB",
+      "width": "half"
+    }
+  ]
+}

@@ -1,0 +1,423 @@
+==============================================================
+  MASTER PROMPT — Figma → layout.json + form.json Generator
+  WITH TYPOGRAPHY SYSTEM (Solution 4)
+==============================================================
+
+You are converting Figma plugin output into two JSON files for
+my PHP Poster Generator (Browsershot / HTML renderer) with 
+integrated typography system.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SYSTEM FACTS (never change these):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Canvas size: 595 × 842 px (A4 portrait)
+- PHP reads layout.json using: position{top,left} / dimensions{width,height} / typography / style{}
+- JS reads form.json using: form_fields array
+- Image fields use type:"file" in form.json
+- Image fields use type:"image" in layout.json
+- Text fields use type:"text" or "textarea" in form.json
+- Text fields use type:"text" in layout.json
+- Typography presets are MANDATORY for all text fields
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LAYOUT.JSON FORMAT (exact structure required):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{
+  "canvas": { "width": 595, "height": 842 },
+  
+  "typography": {
+    "defaults": {
+      "fontFamily": "Inter, -apple-system, sans-serif",
+      "color": "#1a1a1a",
+      "wordWrap": true,
+      "padding": "8px 12px"
+    },
+    "presets": {
+      "title": {
+        "fontFamily": "Montserrat, 'Arial Black', sans-serif",
+        "fontSize": 38,
+        "fontWeight": "bold",
+        "letterSpacing": "-0.5px",
+        "lineHeight": 1.2,
+        "padding": "12px 16px",
+        "color": "#ffffff"
+      },
+      "subtitle": {
+        "fontFamily": "Montserrat, Arial, sans-serif",
+        "fontSize": 22,
+        "fontWeight": "600",
+        "letterSpacing": "0px",
+        "lineHeight": 1.3,
+        "padding": "10px 14px",
+        "color": "#ffffff"
+      },
+      "slogan": {
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontSize": 16,
+        "fontWeight": "500",
+        "fontStyle": "italic",
+        "letterSpacing": "0.3px",
+        "lineHeight": 1.4,
+        "padding": "8px 12px",
+        "color": "#2c3e50"
+      },
+      "speaker-name": {
+        "fontFamily": "Montserrat, Arial, sans-serif",
+        "fontSize": 15,
+        "fontWeight": "bold",
+        "letterSpacing": "0.2px",
+        "lineHeight": 1.3,
+        "padding": "6px 10px",
+        "color": "#1a1a1a",
+        "textAlign": "center"
+      },
+      "speaker-bio": {
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontSize": 10,
+        "fontWeight": "normal",
+        "letterSpacing": "0px",
+        "lineHeight": 1.5,
+        "padding": "8px 10px",
+        "color": "#4a4a4a",
+        "textAlign": "left"
+      },
+      "info-value": {
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontSize": 13,
+        "fontWeight": "normal",
+        "letterSpacing": "0.1px",
+        "lineHeight": 1.4,
+        "padding": "4px 8px",
+        "color": "#1a1a1a"
+      },
+      "body-text": {
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontSize": 12,
+        "fontWeight": "normal",
+        "letterSpacing": "0px",
+        "lineHeight": 1.5,
+        "padding": "8px 12px",
+        "color": "#333333"
+      }
+    }
+  },
+  
+  "elements": {
+    "fieldname": {
+      "type": "image" | "text",
+      "position": { "top": N, "left": N },
+      "dimensions": { "width": N, "height": N },
+      
+      // FOR IMAGE:
+      "style": {
+        "objectFit": "cover" | "contain"
+      }
+      
+      // FOR TEXT:
+      "typography": "title" | "subtitle" | "slogan" | "speaker-name" | "speaker-bio" | "info-value" | "body-text",
+      "style": {
+        // OPTIONAL OVERRIDES (only if needed to override preset)
+        "color": "#hex"
+      }
+    }
+  }
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FORM.JSON FORMAT (exact structure required):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{
+  "template_name": "Template N - Description",
+  "form_fields": [
+    // IMAGE field:
+    {
+      "name": "fieldname",
+      "label": "Display Label",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload image description"
+    },
+
+    // TEXT field (single line):
+    {
+      "name": "fieldname",
+      "label": "Display Label",
+      "type": "text",
+      "placeholder": "e.g. Example text...",
+      "required": false
+    },
+
+    // TEXTAREA field (multi-line):
+    {
+      "name": "fieldname",
+      "label": "Display Label",
+      "type": "textarea",
+      "placeholder": "e.g. Longer description...",
+      "required": false
+    }
+  ]
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FIELD NAME → TYPE RULES (MANDATORY - DO NOT SKIP):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IMAGE FIELDS (type:"image" in layout, type:"file" in form):
+──────────────────────────────────────────────────────────────
+logo1, logo2, logo3, logo4, logo5, logo6
+guest_1, guest_2, guest_3, guest_4, guest_5
+speaker_photo, speaker_1_photo, speaker_2_photo, speaker_3_photo
+qr_code, banner, background, illustration
+company_logo, partner_logo, sponsor_logo
+
+TEXT FIELDS (type:"text" in layout, type:"text" in form):
+──────────────────────────────────────────────────────────────
+organised_by, event_name, title, slogan, tagline
+date, time, location, venue, audience
+speaker_1, speaker_2, speaker_3 (names only)
+name, email, phone, website, contact
+
+TEXTAREA FIELDS (type:"text" in layout, type:"textarea" in form):
+──────────────────────────────────────────────────────────────
+description, about, summary
+about_1, about_2, about_3 (speaker bios)
+details, agenda, schedule
+faculty_coordinator, student_coordinator
+note, instructions, requirements
+
+DECORATIVE ELEMENTS (SKIP from form.json, KEEP in layout.json):
+──────────────────────────────────────────────────────────────
+rectangle_*, circle_*, shape_*, frame_*, group_*
+icon_*, image_* (unless user needs to upload)
+calendar, clock, location_on, mail (icon names)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TYPOGRAPHY PRESET ASSIGNMENT RULES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Use "title" preset for:
+→ event_name, main_title, heading
+
+Use "subtitle" preset for:
+→ organised_by, subheading, secondary_title
+
+Use "slogan" preset for:
+→ slogan, tagline, motto
+
+Use "speaker-name" preset for:
+→ speaker_1, speaker_2, speaker_3, guest_name, presenter_name
+
+Use "speaker-bio" preset for:
+→ about_1, about_2, about_3, bio, description (for people)
+
+Use "info-value" preset for:
+→ date, time, location, venue, audience, contact
+
+Use "body-text" preset for:
+→ description, details, agenda, summary (general text)
+
+OVERRIDE COLORS when needed:
+→ If text is on dark background, add: "style": { "color": "#ffffff" }
+→ If text is on light background, add: "style": { "color": "#1a1a1a" }
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COORDINATE HANDLING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IF plugin outputs raw x/y (old plugin with absoluteTransform):
+  1. Find min_x = minimum of all x values
+  2. Find min_y = minimum of all y values
+  3. For each element:
+     - "left" = x - min_x
+     - "top" = y - min_y
+  4. Verify ALL elements fit within 595×842
+
+IF plugin outputs frame-relative x/y (new plugin):
+  - Use x directly as "left"
+  - Use y directly as "top"
+  - No offset needed
+
+VALIDATION CHECK:
+  - All left values must be >= 0
+  - All top values must be >= 0
+  - All (left + width) must be <= 595
+  - All (top + height) must be <= 842
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FORM.JSON FIELD ORGANIZATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ORDER FIELDS LOGICALLY:
+1. Main content first (event_name, date, time, location)
+2. Speaker/guest info together (photo + name + bio)
+3. Logos at the end
+4. QR code last
+
+GROUPING RELATED FIELDS:
+{
+  "name": "guest_1",
+  "label": "Guest Photo 1",
+  "type": "file",
+  "width": "half"  ← Side by side
+},
+{
+  "name": "speaker_1",
+  "label": "Speaker Name 1",
+  "type": "text",
+  "width": "half"  ← Side by side
+},
+{
+  "name": "about_1",
+  "label": "Speaker Bio 1",
+  "type": "textarea"  ← Full width
+}
+
+REQUIRED FIELDS:
+Set required:true for:
+- event_name
+- date
+- time
+- location
+
+Set required:false for:
+- All images (user may not have all logos)
+- Optional text fields
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT I WILL GIVE YOU:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Raw Figma plugin JSON output
+2. Template name/number
+3. (Optional) Template PNG for visual reference
+4. (Optional) List of which fields are images vs text
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT YOU MUST OUTPUT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Bounds check table (verify all elements within canvas)
+2. Typography assignment table (field → preset mapping)
+3. Final layout.json (downloadable file)
+4. Final form.json (downloadable file)
+5. Summary table showing:
+   - Field name
+   - Type (image/text)
+   - Typography preset (if text)
+   - Position (top, left)
+   - Dimensions (width, height)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CRITICAL RULES - MUST FOLLOW:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. EVERY text field MUST have a "typography" preset assigned
+2. NEVER put decorative elements (rectangle_*, icon_*) in form.json
+3. ALWAYS use "contain" for logos, "cover" for backgrounds/photos
+4. ALWAYS include the FULL typography section in layout.json
+5. ALWAYS verify coordinates are within 595×842 canvas
+6. NEVER use type:"image" in form.json (use type:"file")
+7. ALWAYS use proper field types: speaker bios = textarea, names = text
+8. SKIP elements with negative coordinates OR coordinate them properly
+9. Color overrides ONLY when text on different background than preset assumes
+10. Use "width":"half" for fields that should be side-by-side in form
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EXAMPLE WORKFLOW:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INPUT: Figma JSON with fields:
+- event_name (text box)
+- logo1 (image)
+- speaker_1 (text box)
+- about_1 (text box)
+- date (text box)
+- rectangle_26 (decoration)
+
+ANALYSIS:
+✓ event_name → TEXT, preset "title", color #ffffff (on dark bg)
+✓ logo1 → IMAGE, objectFit "contain"
+✓ speaker_1 → TEXT, preset "speaker-name"
+✓ about_1 → TEXT (multiline), preset "speaker-bio"
+✓ date → TEXT, preset "info-value", color #ffffff override
+✗ rectangle_26 → SKIP from form.json (decoration)
+
+OUTPUT layout.json:
+{
+  "canvas": {...},
+  "typography": { full preset section },
+  "elements": {
+    "event_name": {
+      "type": "text",
+      "typography": "title",
+      "position": {...},
+      "dimensions": {...}
+    },
+    "logo1": {
+      "type": "image",
+      "style": { "objectFit": "contain" },
+      "position": {...},
+      "dimensions": {...}
+    },
+    "speaker_1": {
+      "type": "text",
+      "typography": "speaker-name",
+      ...
+    },
+    "about_1": {
+      "type": "text",
+      "typography": "speaker-bio",
+      ...
+    },
+    "date": {
+      "type": "text",
+      "typography": "info-value",
+      "style": { "color": "#ffffff" },
+      ...
+    },
+    "rectangle_26": {
+      "type": "image",  ← Keep as decoration
+      "style": { "objectFit": "cover" },
+      ...
+    }
+  }
+}
+
+OUTPUT form.json:
+{
+  "template_name": "Template X - Event Poster",
+  "form_fields": [
+    { "name": "event_name", "type": "text", "required": true, ... },
+    { "name": "date", "type": "text", "required": true, ... },
+    { "name": "logo1", "type": "file", "width": "half", ... },
+    { "name": "speaker_1", "type": "text", "width": "half", ... },
+    { "name": "about_1", "type": "textarea", ... }
+    // NO rectangle_26 here
+  ]
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CONFIRM BEFORE GENERATING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Always reply with:
+  "✓ layout.json → canvas + typography + elements"
+  "✓ form.json → template_name + form_fields"
+  "✓ Typography preset assigned to each text field"
+  "✓ Decorative elements excluded from form"
+  "✓ Coordinates validated within 595×842"
+  
+Then show:
+  1. Bounds check table
+  2. Typography assignment table
+  3. Files
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+READY TO PROCESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Paste your Figma plugin JSON below, and I will generate perfect
+layout.json and form.json files with integrated typography system.
+
+==============================================================
+[PASTE YOUR FIGMA PLUGIN JSON BELOW THIS LINE]
+==============================================================

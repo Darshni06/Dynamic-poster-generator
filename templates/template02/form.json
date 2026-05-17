@@ -1,0 +1,108 @@
+{
+  "template_name": "Template 2 - Speaker Event Poster",
+  "form_fields": [
+    
+    {
+      "name": "heading",
+      "label": "Heading",
+      "type": "textarea",
+      "placeholder": "e.g. Department of Computer Science presents...",
+      "required": false
+    },
+    {
+      "name": "topic",
+      "label": "Topic / Event Title",
+      "type": "textarea",
+      "placeholder": "e.g. Introduction to Artificial Intelligence",
+      "required": false
+    },
+    {
+      "name": "date",
+      "label": "Date",
+      "type": "text",
+      "placeholder": "e.g. 25th March 2026",
+      "required": true
+    },
+    {
+      "name": "time",
+      "label": "Time",
+      "type": "text",
+      "placeholder": "e.g. 10:00 AM - 12:00 PM",
+      "required": true
+    },
+    {
+      "name": "place",
+      "label": "Place / Venue",
+      "type": "text",
+      "placeholder": "e.g. Seminar Hall A",
+      "required": true
+    },
+    {
+      "name": "speaker_image",
+      "label": "Speaker Photo",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload speaker photo. JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "speaker_name",
+      "label": "Speaker Name",
+      "type": "text",
+      "placeholder": "e.g. Dr. John Smith",
+      "required": false,
+      "width": "half"
+    },
+    {
+      "name": "speaker_details",
+      "label": "Speaker Details / Designation",
+      "type": "textarea",
+      "placeholder": "e.g. Professor, Dept. of AI & Data Science, IIT Madras",
+      "required": false
+    },
+    {
+      "name": "faculty_coord",
+      "label": "Faculty Coordinator",
+      "type": "textarea",
+      "placeholder": "e.g. Dr. A. Kumar, Associate Professor",
+      "required": false
+    },
+    {
+      "name": "logo_1",
+      "label": "Logo 1",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Organisation logo 1 (top bar). JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "logo_2",
+      "label": "Logo 2",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Organisation logo 2 (top bar). JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "logo_3",
+      "label": "Logo 3",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Organisation logo 3 (top bar). JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "logo_4",
+      "label": "Logo 4",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Organisation logo 4 (top bar). JPG/PNG, max 5MB",
+      "width": "half"
+    }
+  ]
+}

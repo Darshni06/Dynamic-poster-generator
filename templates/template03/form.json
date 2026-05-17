@@ -1,0 +1,108 @@
+{
+  "template_name": "Template 3 - Event Speaker Poster",
+  "form_fields": [
+    {
+      "name": "heading",
+      "label": "Event Heading / Organised By",
+      "type": "textarea",
+      "placeholder": "e.g. Department of Computer Science presents...",
+      "required": true
+    },
+    {
+      "name": "topic",
+      "label": "Talk Topic / Title",
+      "type": "textarea",
+      "placeholder": "e.g. Introduction to Machine Learning",
+      "required": true
+    },
+    {
+      "name": "date",
+      "label": "Date",
+      "type": "text",
+      "placeholder": "e.g. 25th March 2026",
+      "required": true
+    },
+    {
+      "name": "time",
+      "label": "Time",
+      "type": "text",
+      "placeholder": "e.g. 10:00 AM – 12:00 PM",
+      "required": true
+    },
+    {
+      "name": "location",
+      "label": "Location / Venue",
+      "type": "text",
+      "placeholder": "e.g. Seminar Hall, Block A",
+      "required": true
+    },
+    {
+      "name": "speaker_photo",
+      "label": "Speaker Photo",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload speaker photo. JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "speaker_name",
+      "label": "Speaker Name",
+      "type": "text",
+      "placeholder": "e.g. Dr. John Smith",
+      "required": false,
+      "width": "half"
+    },
+    {
+      "name": "speaker_detail",
+      "label": "Speaker Details / Bio",
+      "type": "textarea",
+      "placeholder": "e.g. Professor, Dept. of AI, IIT Madras. 20+ years of research experience in...",
+      "required": false
+    },
+    {
+      "name": "faculty_coordinators",
+      "label": "Faculty Coordinators",
+      "type": "textarea",
+      "placeholder": "e.g. Dr. A. Kumar, Dr. B. Rao",
+      "required": false,
+      "width": "half"
+    },
+    {
+      "name": "logo1",
+      "label": "Logo 1",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload primary institution logo. JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "logo2",
+      "label": "Logo 2",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload second logo. JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "logo3",
+      "label": "Logo 3",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload third logo. JPG/PNG, max 5MB",
+      "width": "half"
+    },
+    {
+      "name": "logo4",
+      "label": "Logo 4",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload fourth logo. JPG/PNG, max 5MB",
+      "width": "half"
+    }
+  ]
+}
