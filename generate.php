@@ -326,17 +326,39 @@ $filename    = "poster_" . time() . ".png";
 $output_path = $output_dir . $filename;
 
 try {
+
+    // Detect OS
+    $isWindows = strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
+
+    if ($isWindows) {
+        // WINDOWS PATHS
+        $chromePath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+        $nodePath   = "C:\\Program Files\\nodejs\\node.exe";
+        $npmPath    = "C:\\Program Files\\nodejs\\npm.cmd";
+    } else {
+        // LINUX PATHS — auto-detect the first available one
+        $chromePath = file_exists('/usr/bin/google-chrome')
+            ? '/usr/bin/google-chrome'
+            : (file_exists('/usr/bin/chromium-browser')
+                ? '/usr/bin/chromium-browser'
+                : '/usr/bin/chromium');
+
+        $nodePath = trim(shell_exec('which node'));
+        $npmPath  = trim(shell_exec('which npm'));
+    }
+
     Browsershot::html($html)
         ->windowSize($canvasWidth, $canvasHeight)
         ->deviceScaleFactor(8)
         ->scale(3)
         ->quality(100)
         ->addChromiumArguments(['force-device-scale-factor=4'])
-        ->setChromePath("C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe")
-        ->setNodeBinary("C:\\Program Files\\nodejs\\node.exe")
-        ->setNpmBinary("C:\\Program Files\\nodejs\\npm.cmd")
+        ->setChromePath($chromePath)
+        ->setNodeBinary($nodePath)
+        ->setNpmBinary($npmPath)
         ->waitUntilNetworkIdle()
         ->save($output_path);
+
 } catch (Exception $e) {
     showError("Poster generation failed.<br><br><code>" . htmlspecialchars($e->getMessage()) . "</code>");
 }
