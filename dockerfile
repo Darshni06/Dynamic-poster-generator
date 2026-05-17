@@ -63,17 +63,18 @@ RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 # Install Node.js dependencies (Puppeteer)
 RUN npm install
 
-# Install Puppeteer Chrome as root (default), then COPY the binary
-# to /usr/local/bin so www-data (Apache) can read and execute it
+# Install Puppeteer Chrome, then copy the ENTIRE chrome folder to /opt/chrome
+# so all companion files (ICU data etc.) are available to www-data
 RUN npx puppeteer browsers install chrome \
-    && CHROME=$(node -e "const {executablePath}=require('puppeteer');console.log(executablePath())") \
-    && echo "Copying Chrome from: $CHROME" \
-    && cp "$CHROME" /usr/local/bin/chromium \
-    && chmod 755 /usr/local/bin/chromium \
+    && CHROME_BIN=$(node -e "const {executablePath}=require('puppeteer');console.log(executablePath())") \
+    && CHROME_DIR=$(dirname "$CHROME_BIN") \
+    && echo "Copying Chrome folder from: $CHROME_DIR" \
+    && cp -r "$CHROME_DIR" /opt/chrome \
+    && chmod -R 755 /opt/chrome \
     && echo "Chrome version:" \
-    && /usr/local/bin/chromium --version --no-sandbox
+    && /opt/chrome/chrome --version --no-sandbox
 
-ENV CHROMIUM_PATH=/usr/local/bin/chromium
+ENV CHROMIUM_PATH=/opt/chrome/chrome
 
 # Set permissions for output/uploads dirs
 RUN mkdir -p output uploads && chmod 777 output uploads
