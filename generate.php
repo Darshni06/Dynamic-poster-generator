@@ -227,61 +227,15 @@ if ($isWindows) {
     $nodePath = trim((string) shell_exec('which node 2>/dev/null'));
     $npmPath  = trim((string) shell_exec('which npm 2>/dev/null'));
 
-    $chromePath = '';
-
-    // Method 1: Ask Puppeteer itself via Node
-    if ($nodePath) {
-        $puppeteerPath = trim((string) shell_exec(
-            "cd /var/www/html && $nodePath -e \"try{const {executablePath}=require('puppeteer');console.log(executablePath());}catch(e){console.log('');}\" 2>/dev/null"
-        ));
-        if ($puppeteerPath && file_exists($puppeteerPath) && is_executable($puppeteerPath)) {
-            $chromePath = $puppeteerPath;
-        }
-    }
-
-    // Method 2: Walk the Puppeteer cache and find the actual binary
-    if (!$chromePath) {
-        $cacheRoots = ['/root/.cache/puppeteer', '/home/.cache/puppeteer', '/tmp/.cache/puppeteer'];
-        foreach ($cacheRoots as $root) {
-            if (!is_dir($root)) continue;
-            // The binary is always named "chrome" (not a dir) inside a platform subfolder
-            $found = trim((string) shell_exec(
-                "find $root -type f -name 'chrome' 2>/dev/null | head -1"
-            ));
-            if ($found && is_executable($found)) {
-                $chromePath = $found;
-                break;
-            }
-        }
-    }
-
-    // Method 3: Common system paths
-    if (!$chromePath) {
-        $systemPaths = [
-            '/usr/local/bin/chromium',
-            '/usr/bin/google-chrome',
-            '/usr/bin/google-chrome-stable',
-            '/usr/bin/chromium-browser',
-            '/usr/bin/chromium',
-        ];
-        foreach ($systemPaths as $p) {
-            if (file_exists($p) && is_executable($p)) { $chromePath = $p; break; }
-        }
-    }
-
-    // Method 4: Last resort — ask the shell
-    if (!$chromePath) {
-        foreach (['google-chrome', 'chromium-browser', 'chromium'] as $bin) {
-            $found = trim((string) shell_exec("which $bin 2>/dev/null"));
-            if ($found && is_executable($found)) { $chromePath = $found; break; }
-        }
-    }
+    // Ask Node/Puppeteer directly — skip file_exists() which fails due to
+    // Apache (www-data) not having read access to /root/.cache or /var/www/.cache
+    $chromePath = trim((string) shell_exec(
+        "cd /var/www/html && $nodePath -e \"try{const {executablePath}=require('puppeteer');console.log(executablePath());}catch(e){console.log('');}\" 2>/dev/null"
+    ));
 
     if (!$chromePath) {
-        // Dump diagnostics into the error so you can see exactly what's on the server
-        $diag  = shell_exec('find /root/.cache/puppeteer -type f -name chrome 2>/dev/null') ?: '(nothing in /root/.cache/puppeteer)';
+        $diag  = shell_exec('find / -type f -name chrome 2>/dev/null | head -5') ?: '(no chrome binary found anywhere)';
         $diag .= "\nnode path: $nodePath";
-        $diag .= "\n" . shell_exec("cd /var/www/html && $nodePath -e \"const {executablePath}=require('puppeteer');console.log(executablePath())\" 2>&1");
         showError("Chrome binary not found.<br><br><code>" . nl2br(htmlspecialchars(trim($diag))) . "</code>");
     }
 }
