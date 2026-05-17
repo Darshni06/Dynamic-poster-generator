@@ -327,37 +327,81 @@ $output_path = $output_dir . $filename;
 
 try {
 
-    // Detect OS
     $isWindows = strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
 
     if ($isWindows) {
-        // WINDOWS PATHS
+        // ── Windows paths ──────────────────────────────────────────────────
         $chromePath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
         $nodePath   = "C:\\Program Files\\nodejs\\node.exe";
         $npmPath    = "C:\\Program Files\\nodejs\\npm.cmd";
+
+        Browsershot::html($html)
+            ->windowSize($canvasWidth, $canvasHeight)
+            ->deviceScaleFactor(8)
+            ->scale(3)
+            ->quality(100)
+            ->addChromiumArguments(['force-device-scale-factor=4'])
+            ->setChromePath($chromePath)
+            ->setNodeBinary($nodePath)
+            ->setNpmBinary($npmPath)
+            ->waitUntilNetworkIdle()
+            ->save($output_path);
+
     } else {
-        // LINUX PATHS — auto-detect the first available one
-        $chromePath = file_exists('/usr/bin/google-chrome')
-            ? '/usr/bin/google-chrome'
-            : (file_exists('/usr/bin/chromium-browser')
-                ? '/usr/bin/chromium-browser'
-                : '/usr/bin/chromium');
+        // ── Linux / Docker / Render ────────────────────────────────────────
 
-        $nodePath = trim(shell_exec('which node'));
-        $npmPath  = trim(shell_exec('which npm'));
+        // 1. Prefer the ENV variable set by the Dockerfile.
+        // 2. Fall back to common locations in order of likelihood.
+        $candidatePaths = array_filter([
+            getenv('CHROMIUM_PATH') ?: '',          // set by Dockerfile
+            '/usr/local/bin/chromium',              // our Dockerfile symlink
+            '/usr/bin/google-chrome',
+            '/usr/bin/google-chrome-stable',
+            '/usr/bin/chromium-browser',
+            '/usr/bin/chromium',
+            trim((string) shell_exec('which chromium 2>/dev/null')),
+            trim((string) shell_exec('which google-chrome 2>/dev/null')),
+        ]);
+
+        $chromePath = '';
+        foreach ($candidatePaths as $candidate) {
+            if ($candidate !== '' && file_exists($candidate) && is_executable($candidate)) {
+                $chromePath = $candidate;
+                break;
+            }
+        }
+
+        if ($chromePath === '') {
+            showError(
+                "Chromium/Chrome binary not found on this server.<br><br>" .
+                "Make sure the Dockerfile installs Puppeteer Chrome and creates the symlink at " .
+                "<code>/usr/local/bin/chromium</code>, or set the <code>CHROMIUM_PATH</code> " .
+                "environment variable to the correct path."
+            );
+        }
+
+        $nodePath = trim((string) shell_exec('which node 2>/dev/null'));
+        $npmPath  = trim((string) shell_exec('which npm 2>/dev/null'));
+
+        Browsershot::html($html)
+            ->windowSize($canvasWidth, $canvasHeight)
+            ->deviceScaleFactor(8)
+            ->scale(3)
+            ->quality(100)
+            ->addChromiumArguments([
+                'force-device-scale-factor=4',
+                'no-sandbox',               // required in Docker / Render containers
+                'disable-setuid-sandbox',   // required in Docker / Render containers
+                'disable-dev-shm-usage',    // prevents shared-memory crashes
+                'disable-gpu',              // headless doesn't need GPU
+                'no-zygote',                // more stable in single-process containers
+            ])
+            ->setChromePath($chromePath)
+            ->setNodeBinary($nodePath)
+            ->setNpmBinary($npmPath)
+            ->waitUntilNetworkIdle()
+            ->save($output_path);
     }
-
-    Browsershot::html($html)
-        ->windowSize($canvasWidth, $canvasHeight)
-        ->deviceScaleFactor(8)
-        ->scale(3)
-        ->quality(100)
-        ->addChromiumArguments(['force-device-scale-factor=4'])
-        ->setChromePath($chromePath)
-        ->setNodeBinary($nodePath)
-        ->setNpmBinary($npmPath)
-        ->waitUntilNetworkIdle()
-        ->save($output_path);
 
 } catch (Exception $e) {
     showError("Poster generation failed.<br><br><code>" . htmlspecialchars($e->getMessage()) . "</code>");
