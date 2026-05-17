@@ -63,16 +63,14 @@ RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 # Install Node.js dependencies (Puppeteer)
 RUN npm install
 
-# Install Puppeteer Chrome as www-data (same user Apache runs as)
-USER www-data
-RUN npx puppeteer browsers install chrome
-USER root
-
-# Copy chrome binary to /usr/local/bin so ALL users can access it
-RUN CHROME=$(node -e "const {executablePath}=require('puppeteer');console.log(executablePath())") \
-    && echo "Chrome at: $CHROME" \
+# Install Puppeteer Chrome as root (default), then COPY the binary
+# to /usr/local/bin so www-data (Apache) can read and execute it
+RUN npx puppeteer browsers install chrome \
+    && CHROME=$(node -e "const {executablePath}=require('puppeteer');console.log(executablePath())") \
+    && echo "Copying Chrome from: $CHROME" \
     && cp "$CHROME" /usr/local/bin/chromium \
     && chmod 755 /usr/local/bin/chromium \
+    && echo "Chrome version:" \
     && /usr/local/bin/chromium --version --no-sandbox
 
 ENV CHROMIUM_PATH=/usr/local/bin/chromium
