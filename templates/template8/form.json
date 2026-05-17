@@ -1,0 +1,170 @@
+{
+  "template_name": "Template 8",
+  "form_fields": [
+    {
+      "name": "organised_by",
+      "label": "Organised By",
+      "type": "text",
+      "placeholder": "e.g. Department of Computer Science",
+      "required": false
+    },
+    {
+      "name": "event_name",
+      "label": "Event Name",
+      "type": "text",
+      "placeholder": "e.g. Tech Summit 2026",
+      "required": true
+    },
+    {
+      "name": "slogan",
+      "label": "Slogan",
+      "type": "text",
+      "placeholder": "e.g. Innovation Starts Here",
+      "required": false
+    },
+    {
+      "name": "date",
+      "label": "Date",
+      "type": "text",
+      "placeholder": "e.g. February 20, 2026",
+      "required": true
+    },
+    {
+      "name": "time",
+      "label": "Time",
+      "type": "text",
+      "placeholder": "e.g. 10:00 AM - 4:00 PM",
+      "required": true
+    },
+    {
+      "name": "location",
+      "label": "Location",
+      "type": "text",
+      "placeholder": "e.g. Main Auditorium",
+      "required": true
+    },
+    {
+      "name": "audience",
+      "label": "Audience",
+      "type": "text",
+      "placeholder": "e.g. Students & Faculty",
+      "required": false
+    },
+    {
+      "name": "logo1",
+      "label": "Logo 1",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload first organization logo",
+      "width": "half"
+    },
+    {
+      "name": "logo2",
+      "label": "Logo 2",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload second organization logo",
+      "width": "half"
+    },
+    {
+      "name": "logo3",
+      "label": "Logo 3",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload third organization logo",
+      "width": "half"
+    },
+    {
+      "name": "logo4",
+      "label": "Logo 4",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload fourth organization logo",
+      "width": "half"
+    },
+    {
+      "name": "guest_1",
+      "label": "Guest Photo 1",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload first guest/speaker photo",
+      "width": "half"
+    },
+    {
+      "name": "speaker_1",
+      "label": "Speaker Name 1",
+      "type": "text",
+      "placeholder": "e.g. Dr. Jane Smith",
+      "required": false,
+      "width": "half"
+    },
+    {
+      "name": "about_1",
+      "label": "Speaker Bio 1",
+      "type": "textarea",
+      "placeholder": "e.g. AI researcher with 15 years of experience...",
+      "required": false
+    },
+    {
+      "name": "guest_2",
+      "label": "Guest Photo 2",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload second guest/speaker photo",
+      "width": "half"
+    },
+    {
+      "name": "speaker_2",
+      "label": "Speaker Name 2",
+      "type": "text",
+      "placeholder": "e.g. Prof. John Doe",
+      "required": false,
+      "width": "half"
+    },
+    {
+      "name": "about_2",
+      "label": "Speaker Bio 2",
+      "type": "textarea",
+      "placeholder": "e.g. Expert in machine learning and data science...",
+      "required": false
+    },
+    {
+      "name": "guest_3",
+      "label": "Guest Photo 3",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload third guest/speaker photo",
+      "width": "half"
+    },
+    {
+      "name": "speaker_3",
+      "label": "Speaker Name 3",
+      "type": "text",
+      "placeholder": "e.g. Ms. Sarah Johnson",
+      "required": false,
+      "width": "half"
+    },
+    {
+      "name": "about_3",
+      "label": "Speaker Bio 3",
+      "type": "textarea",
+      "placeholder": "e.g. Industry leader in cloud computing...",
+      "required": false
+    },
+    {
+      "name": "qr_code",
+      "label": "QR Code",
+      "type": "file",
+      "accept": "image/*",
+      "required": false,
+      "help_text": "Upload QR code for registration/more info"
+    }
+  ]
+}
