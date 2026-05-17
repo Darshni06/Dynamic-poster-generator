@@ -42,7 +42,10 @@ RUN apt-get update && apt-get install -y \
     lsb-release \
     xdg-utils \
     libgd-dev \
-    && docker-php-ext-install gd \
+    libzip-dev \
+    zip \
+    unzip \
+    && docker-php-ext-install gd zip \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Composer
@@ -55,7 +58,7 @@ WORKDIR /var/www/html
 COPY . .
 
 # Install PHP dependencies
-RUN composer install --no-dev --optimize-autoloader
+RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 
 # Install Node.js dependencies (Puppeteer)
 RUN npm install
