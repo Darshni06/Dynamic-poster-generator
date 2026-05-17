@@ -227,16 +227,15 @@ if ($isWindows) {
     $nodePath = trim((string) shell_exec('which node 2>/dev/null'));
     $npmPath  = trim((string) shell_exec('which npm 2>/dev/null'));
 
-    // Ask Node/Puppeteer directly — skip file_exists() which fails due to
-    // Apache (www-data) not having read access to /root/.cache or /var/www/.cache
+    // Force Puppeteer to look in /root/.cache (where Docker installed it)
+    // and ask Node for the exact path — no file_exists() check
     $chromePath = trim((string) shell_exec(
-        "cd /var/www/html && $nodePath -e \"try{const {executablePath}=require('puppeteer');console.log(executablePath());}catch(e){console.log('');}\" 2>/dev/null"
+        "PUPPETEER_CACHE_DIR=/root/.cache/puppeteer $nodePath -e \"try{process.env.PUPPETEER_CACHE_DIR='/root/.cache/puppeteer';const {executablePath}=require('puppeteer');console.log(executablePath());}catch(e){console.log('');}\" 2>/dev/null"
     ));
 
     if (!$chromePath) {
-        $diag  = shell_exec('find / -type f -name chrome 2>/dev/null | head -5') ?: '(no chrome binary found anywhere)';
-        $diag .= "\nnode path: $nodePath";
-        showError("Chrome binary not found.<br><br><code>" . nl2br(htmlspecialchars(trim($diag))) . "</code>");
+        $diag = shell_exec('find /root/.cache /var/www/.cache -type f -name chrome 2>/dev/null | head -5') ?: '(no chrome found)';
+        showError("Chrome not found.<br><br><code>" . nl2br(htmlspecialchars(trim($diag))) . "</code>");
     }
 }
 
