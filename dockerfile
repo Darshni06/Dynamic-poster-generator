@@ -63,29 +63,26 @@ RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 # Install Node.js dependencies (Puppeteer)
 RUN npm install
 
-# Install Puppeteer's Chrome browser
+# Install Puppeteer Chrome as www-data (same user Apache runs as)
+USER www-data
 RUN npx puppeteer browsers install chrome
+USER root
 
-# Use Node itself to resolve the exact executable path — no fragile find/grep
-RUN node -e "\
-    const { executablePath } = require('puppeteer'); \
-    const p = executablePath(); \
-    console.log('Chrome path: ' + p); \
-    require('fs').symlinkSync(p, '/usr/local/bin/chromium'); \
-    " \
-    && echo '=== Symlink ===' && ls -la /usr/local/bin/chromium \
+# Copy chrome binary to /usr/local/bin so ALL users can access it
+RUN CHROME=$(node -e "const {executablePath}=require('puppeteer');console.log(executablePath())") \
+    && echo "Chrome at: $CHROME" \
+    && cp "$CHROME" /usr/local/bin/chromium \
+    && chmod 755 /usr/local/bin/chromium \
     && /usr/local/bin/chromium --version --no-sandbox
 
-# Expose the path so PHP can read it via getenv()
 ENV CHROMIUM_PATH=/usr/local/bin/chromium
 
 # Set permissions for output/uploads dirs
 RUN mkdir -p output uploads && chmod 777 output uploads
 
-# Apache config: allow .htaccess, set document root
+# Apache config
 RUN a2enmod rewrite
 ENV APACHE_DOCUMENT_ROOT /var/www/html
 
 EXPOSE 80
-
 CMD ["apache2-foreground"]
